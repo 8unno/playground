@@ -24,7 +24,7 @@ const ANIMAL_THEMES = {
     brandName: 'BunnyPoints',
     kaomoji: 'Ი⑅𐑼',
     emoji: '🐰',
-    treatEmoji: '🥕',
+    treatEmoji: '',
     codeExample: 'BUNNY-1234',
     palette: 'bunny-cotton',
     en: { defaultName: 'BunBun', roleLabel: 'Bunny', title: 'BunnyPoints Ი⑅𐑼 Cute Rewards Tracker' },
@@ -126,7 +126,7 @@ const ANIMAL_THEMES = {
 };
 
 const ANIMAL_ORDER = ['bunny', 'puppy', 'fawn', 'cub', 'wolf'];
-const BASE_PALETTES = ['blush', 'neutral', 'softboy'];
+const BASE_PALETTES = ['blush', 'neutral', 'softboy', 'dreamy-lilac'];
 const ANIMAL_SIGNATURE_PALETTES = Object.fromEntries(
   Object.values(ANIMAL_THEMES).map(a => [a.key, a.palette])
 );
@@ -254,6 +254,7 @@ const I18N = {
       blush: ['Pastel Pink (Day)', 'Pastel Pink (Night)'],
       neutral: ['Sage Green (Day)', 'Sage Green (Night)'],
       softboy: ['Sky Slate (Day)', 'Sky Slate (Night)'],
+      'dreamy-lilac': ['Dreamy Lilac (Day)', 'Dreamy Lilac (Night)'],
       'bunny-cotton': ['Bunny Cotton (Day)', 'Bunny Cotton (Night)'],
       'puppy-caramel': ['Puppy Caramel (Day)', 'Puppy Caramel (Night)'],
       'fawn-moss': ['Fawn Moss (Day)', 'Fawn Moss (Night)'],
@@ -381,6 +382,7 @@ const I18N = {
       blush: ['Rosa Pastel (Día)', 'Rosa Pastel (Noche)'],
       neutral: ['Verde Salvia (Día)', 'Verde Salvia (Noche)'],
       softboy: ['Celeste Pizarra (Día)', 'Celeste Pizarra (Noche)'],
+      'dreamy-lilac': ['Dreamy Lilac (Día)', 'Dreamy Lilac (Noche)'],
       'bunny-cotton': ['Conejito Algodón (Día)', 'Conejito Algodón (Noche)'],
       'puppy-caramel': ['Perrito Caramelo (Día)', 'Perrito Caramelo (Noche)'],
       'fawn-moss': ['Cervatillo Musgo (Día)', 'Cervatillo Musgo (Noche)'],
@@ -421,6 +423,8 @@ const DEFAULT_ROOM_DATA = {
   notifications: [],
   bunnyAvatar: '',
   ownerAvatar: '',
+  bunnyCosmetic: 'none',
+  ownerCosmetic: 'none',
   bunnyLastSeen: 0,
   ownerLastSeen: 0,
   messages: [],
@@ -1936,6 +1940,9 @@ function applyEffectiveTheme() {
   syncPaletteToCurrentAnimal(false);
   const mode = getEffectiveMode();
   const isDark = mode === 'dark';
+  document.body.classList.add('theme-switching');
+  requestAnimationFrame(() => requestAnimationFrame(() =>
+  document.body.classList.remove('theme-switching')));
   document.body.setAttribute('data-palette', currentPalette);
   document.body.setAttribute('data-mode', mode);
 
@@ -3170,8 +3177,20 @@ function scrollChatToBottom() {
 
 function renderPresenceAndChat() {
   const cfg = getAnimalConfig(currentAnimal);
+  const myRoleKey = isOwnerMode ? 'owner' : 'bunny';
+  const partnerRoleKey = isOwnerMode ? 'bunny' : 'owner';
+  const myCosmetic = getRoleCosmetic(myRoleKey);
+  const partnerCosmetic = getRoleCosmetic(partnerRoleKey);
   const myAvatar = isOwnerMode ? state.ownerAvatar : state.bunnyAvatar;
   const partnerAvatar = isOwnerMode ? state.bunnyAvatar : state.ownerAvatar;
+
+  applyAvatarCosmeticDecoration('headerAvatarCosmeticLayer', null, myCosmetic, false);
+  applyAvatarCosmeticDecoration('settingsAvatarCosmeticLayer', 'settingsCosmeticBadge', myCosmetic, true);
+  applyAvatarCosmeticDecoration('partnerAvatarCosmeticLayer', 'partnerCosmeticBadge', partnerCosmetic, true);
+  applyAvatarCosmeticDecoration('chatAvatarCosmeticLayer', 'chatHeaderCosmeticBadge', partnerCosmetic, false);
+
+  const cosmeticSelectEl = document.getElementById('settingsCosmeticSelect');
+  if (cosmeticSelectEl) cosmeticSelectEl.value = myCosmetic;
   const partnerLastSeen = isOwnerMode ? state.bunnyLastSeen : state.ownerLastSeen;
   const partnerDisplayName = isOwnerMode ? getDisplayUserName() : getDisplayPartnerName();
 
@@ -3274,8 +3293,8 @@ function renderPresenceAndChat() {
   const msgs = state.messages || [];
   if (msgs.length === 0) {
     container.innerHTML = `
-      <div class="my-auto text-center py-8 px-4 space-y-1.5 opacity-75">
-        <div class="text-3xl">${cfg.emoji}💬</div>
+      <div class="my-auto chat-empty-placeholder text-center py-8 px-4 space-y-1.5">
+        <div class="chat-empty-icon text-3xl">${cfg.emoji}💬</div>
         <div class="text-sm font-bold">${t(`Say hi to ${escapeHtml(partnerDisplayName)}!`, `¡Saludá a ${escapeHtml(partnerDisplayName)}!`)}</div>
         <div class="text-xs">${t('Messages sync live between both devices.', 'Los mensajes se sincronizan en vivo entre ambos dispositivos.')}</div>
       </div>`;
@@ -3347,9 +3366,15 @@ function renderPresenceAndChat() {
         </div>`;
     }
 
+    const senderCosmetic = getRoleCosmetic(m.sender === 'owner' ? 'owner' : 'bunny');
+    const isAngelicSender = senderCosmetic === 'angelic-pearl';
+    const bubbleClass = isAngelicSender
+      ? 'chat-bubble-angelic'
+      : (isMine ? 'themed-accent-btn' : 'surface-soft');
+
     return `
       <div class="flex flex-col ${isMine ? 'items-end' : 'items-start'} max-w-[82%] ${isMine ? 'self-end' : 'self-start'}">
-        <div class="px-3.5 py-2.5 rounded-2xl text-xs md:text-sm font-semibold leading-snug break-words ${isMine ? 'themed-accent-btn rounded-br-xs' : 'surface-soft rounded-bl-xs'}">
+        <div class="px-3.5 py-2.5 rounded-2xl text-xs md:text-sm font-semibold leading-snug break-words ${bubbleClass} ${isMine ? 'rounded-br-xs' : 'rounded-bl-xs'} chat-user-content">
           ${escapeHtml(m.text)}
         </div>
         <span class="text-[10px] opacity-60 mt-0.5 px-1">${escapeHtml(m.time)}</span>
@@ -3695,6 +3720,93 @@ function renderAll() {
   renderPresenceAndChat();
 }
 
+
+// =========================================================================
+// COLECCIÓN ANGELIC PEARL / DREAMY (MARCO DE PERLAS, AUREOLA, ALAS E INSIGNIA SVG)
+// =========================================================================
+const COSMETIC_SVGS = {
+  'angelic-pearl': {
+    // Collar de perlas vectoriales alrededor del avatar + destellos
+    ring: `
+      <svg class="cosmetic-pearl-ring-overlay" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+        <defs>
+          <radialGradient id="pearlBeadGrad" cx="35%" cy="30%" r="65%">
+            <stop offset="0%" stop-color="#FFFFFF"/>
+            <stop offset="55%" stop-color="#FCE7F3"/>
+            <stop offset="85%" stop-color="#E0E7FF"/>
+            <stop offset="100%" stop-color="#D8B4FE"/>
+          </radialGradient>
+        </defs>
+        <circle cx="50" cy="50" r="45" stroke="url(#pearlBeadGrad)" stroke-width="1.4" stroke-opacity="0.8"/>
+        <circle cx="50" cy="5" r="3.4" fill="url(#pearlBeadGrad)" stroke="#FFFFFF" stroke-width="0.7"/>
+        <circle cx="67.2" cy="8.4" r="3.1" fill="url(#pearlBeadGrad)" stroke="#FFFFFF" stroke-width="0.7"/>
+        <circle cx="81.8" cy="18.2" r="3.4" fill="url(#pearlBeadGrad)" stroke="#FFFFFF" stroke-width="0.7"/>
+        <circle cx="91.6" cy="32.8" r="3.1" fill="url(#pearlBeadGrad)" stroke="#FFFFFF" stroke-width="0.7"/>
+        <circle cx="95" cy="50" r="3.4" fill="url(#pearlBeadGrad)" stroke="#FFFFFF" stroke-width="0.7"/>
+        <circle cx="91.6" cy="67.2" r="3.1" fill="url(#pearlBeadGrad)" stroke="#FFFFFF" stroke-width="0.7"/>
+        <circle cx="81.8" cy="81.8" r="3.4" fill="url(#pearlBeadGrad)" stroke="#FFFFFF" stroke-width="0.7"/>
+        <circle cx="67.2" cy="91.6" r="3.1" fill="url(#pearlBeadGrad)" stroke="#FFFFFF" stroke-width="0.7"/>
+        <circle cx="50" cy="95" r="3.4" fill="url(#pearlBeadGrad)" stroke="#FFFFFF" stroke-width="0.7"/>
+        <circle cx="32.8" cy="91.6" r="3.1" fill="url(#pearlBeadGrad)" stroke="#FFFFFF" stroke-width="0.7"/>
+        <circle cx="18.2" cy="81.8" r="3.4" fill="url(#pearlBeadGrad)" stroke="#FFFFFF" stroke-width="0.7"/>
+        <circle cx="8.4" cy="67.2" r="3.1" fill="url(#pearlBeadGrad)" stroke="#FFFFFF" stroke-width="0.7"/>
+        <circle cx="5" cy="50" r="3.4" fill="url(#pearlBeadGrad)" stroke="#FFFFFF" stroke-width="0.7"/>
+        <circle cx="8.4" cy="32.8" r="3.1" fill="url(#pearlBeadGrad)" stroke="#FFFFFF" stroke-width="0.7"/>
+        <circle cx="18.2" cy="18.2" r="3.4" fill="url(#pearlBeadGrad)" stroke="#FFFFFF" stroke-width="0.7"/>
+        <circle cx="32.8" cy="8.4" r="3.1" fill="url(#pearlBeadGrad)" stroke="#FFFFFF" stroke-width="0.7"/>
+      </svg>`,
+    halo: `
+      <svg class="cosmetic-angel-halo" viewBox="0 0 64 20" fill="none" aria-hidden="true">
+        <ellipse cx="32" cy="10" rx="24" ry="5" stroke="#FDE68A" stroke-width="2.4"/>
+        <ellipse cx="32" cy="10" rx="24" ry="5" stroke="#FFFFFF" stroke-width="0.9" stroke-dasharray="3 3"/>
+      </svg>`,
+    wings: `
+      <svg class="cosmetic-angel-wings" viewBox="0 0 120 70" fill="none" aria-hidden="true">
+        <path d="M32 22C18 17 5 23 2 35C8 35 13 37 16 40C10 42 7 46 6 51C13 49 19 48 24 50C21 53 20 56 20 59C27 54 33 44 35 26Z" fill="#FCE7F3" stroke="#E9D5FF" stroke-width="1.2"/>
+        <path d="M88 22C102 17 115 23 118 35C112 35 107 37 104 40C110 42 113 46 114 51C107 49 101 48 96 50C99 53 100 56 100 59C93 54 87 44 85 26Z" fill="#E0E7FF" stroke="#E9D5FF" stroke-width="1.2"/>
+      </svg>`,
+    badge: `
+      <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-gradient-to-r from-pink-100/90 via-white to-indigo-100/90 text-[#865594] border border-purple-200/90 shadow-2xs" title="Angelic Pearl">
+        <svg class="w-3 h-3 text-[#C084FC]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 20s-6.5-4.35-9-8.5C1.2 8.4 3.1 5 6.5 5c2 0 3.6 1.1 4.5 2.5C11.9 6.1 13.5 5 15.5 5c3.4 0 5.3 3.4 3.5 6.5-2.5 4.15-9 8.5-9 8.5z"/>
+          <path d="M4 9c-1.8-.5-2.8-2-2.5-3.8"/>
+          <path d="M20 9c1.8-.5 2.8-2 2.5-3.8"/>
+        </svg>
+        <span>Pearl</span>
+      </span>`
+  }
+};
+
+function getRoleCosmetic(role) {
+  const key = role === 'owner' ? 'ownerCosmetic' : 'bunnyCosmetic';
+  return state[key] || 'none';
+}
+
+function applyAvatarCosmeticDecoration(layerId, badgeId, cosmeticKey, includeWings = true) {
+  const layerEl = document.getElementById(layerId);
+  const badgeEl = badgeId ? document.getElementById(badgeId) : null;
+  const pack = COSMETIC_SVGS[cosmeticKey];
+
+  if (layerEl) {
+    layerEl.innerHTML = pack
+      ? `${pack.halo}${includeWings ? pack.wings : ''}${pack.ring}`
+      : '';
+  }
+  if (badgeEl) {
+    badgeEl.innerHTML = pack ? pack.badge : '';
+  }
+}
+
+async function setRoleCosmetic(cosmeticKey) {
+  const valid = cosmeticKey === 'angelic-pearl' ? 'angelic-pearl' : 'none';
+  const field = isOwnerMode ? 'ownerCosmetic' : 'bunnyCosmetic';
+  state[field] = valid;
+  await saveState();
+  showToast(valid === 'angelic-pearl'
+    ? t('Angelic Pearl equipped! 🕊️✨', '¡Colección Perla Angelical equipada! 🕊️✨')
+    : t('Profile decoration removed', 'Decoración de perfil quitada'));
+}
+
 function formatNow() {
   const now = new Date();
   return now.toLocaleTimeString(currentLanguage === 'es' ? 'es-AR' : [], { hour: '2-digit', minute: '2-digit' });
@@ -3707,6 +3819,156 @@ function escapeHtml(str) {
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;')
     .replace(/'/g, '&#39;');
+}
+
+const DREAMY_EMOJI_ICON_MAP = new Map([
+  ['✨', 'sparkle'], ['☆', 'sparkle'], ['★', 'sparkle'], ['✦', 'sparkle'],
+  ['♕', 'crown'], ['👑', 'crown'],
+  ['📷', 'camera'], ['🎥', 'camera'], ['📸', 'camera'],
+  ['🔔', 'bell'], ['✕', 'close'], ['🐾', 'paw'],
+  ['⏳', 'hourglass'], ['⏰', 'clock'],
+  ['🥀', 'rose'], ['🔄', 'repeat'], ['⇅', 'repeat'],
+  ['🔐', 'lock'], ['🔒', 'lock'], ['🔓', 'unlock'],
+  ['✓', 'check'], ['✅', 'check'],
+  ['🐰', 'bunny'], ['🐶', 'bunny'], ['🦌', 'bunny'], ['🐻', 'bunny'], ['🐺', 'bunny'],
+  ['📋', 'clipboard'], ['💬', 'chat'], ['💭', 'cloud'], ['🧹', 'broom'],
+  ['🌍', 'globe'], ['🔗', 'link'], ['🎉', 'confetti'],
+  ['🍓', 'berry'], ['💧', 'drop'], ['⚠', 'warning'], ['🎀', 'bow'],
+  ['🏠', 'home'], ['✿', 'flower'], ['❤', 'heart'], ['💔', 'heart'],
+  ['🕊', 'dove'], ['☁', 'cloud'], ['🚪', 'door'],
+  ['☘', 'leaf'], ['🌿', 'leaf'], ['🛌', 'moon'], ['🌙', 'moon'],
+  ['☀', 'sun'], ['🛍', 'gift'], ['🎁', 'gift'], ['📱', 'phone'],
+  ['🦴', 'bone'], ['🌲', 'tree'], ['🍯', 'gift'], ['🍰', 'cake']
+]);
+
+function replaceDreamyEmojiTextNode(textNode) {
+  const source = textNode.data;
+  const fragment = document.createDocumentFragment();
+  const icons = [];
+  let cursor = 0;
+  let changed = false;
+
+  for (let index = 0; index < source.length;) {
+    const codePoint = String.fromCodePoint(source.codePointAt(index));
+    const codePointEnd = index + codePoint.length;
+    const iconName = DREAMY_EMOJI_ICON_MAP.get(codePoint);
+    const variationSelector = source.charCodeAt(codePointEnd);
+    const tokenEnd = variationSelector === 0xFE0E || variationSelector === 0xFE0F
+      ? codePointEnd + 1
+      : codePointEnd;
+
+    if (!iconName) {
+      index = codePointEnd;
+      continue;
+    }
+
+    if (cursor < index) fragment.append(document.createTextNode(source.slice(cursor, index)));
+    const icon = document.createElement('span');
+    icon.className = 'dreamy-svg-emoji';
+    icon.dataset.sourceEmoji = source.slice(index, tokenEnd);
+    icon.setAttribute('aria-hidden', 'true');
+
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.setAttribute('viewBox', '0 0 24 24');
+    const use = document.createElementNS('http://www.w3.org/2000/svg', 'use');
+    const href = `./assets/dreamy-lilac/ui-icons.svg#icon-${iconName}`;
+    use.setAttribute('href', href);
+    use.setAttributeNS('http://www.w3.org/1999/xlink', 'xlink:href', href);
+    svg.append(use);
+    icon.append(svg);
+    fragment.append(icon);
+    icons.push({ element: icon, name: iconName });
+
+    cursor = tokenEnd;
+    index = tokenEnd;
+    changed = true;
+  }
+
+  if (!changed) return;
+  if (cursor < source.length) fragment.append(document.createTextNode(source.slice(cursor)));
+  const parentButton = textNode.parentElement?.closest('button');
+  textNode.replaceWith(fragment);
+  if (parentButton && !parentButton.textContent.trim()
+      && !parentButton.hasAttribute('aria-label')
+      && !parentButton.hasAttribute('aria-labelledby')
+      && !parentButton.hasAttribute('title')) {
+    const iconName = icons[0].name;
+    parentButton.setAttribute('aria-label', iconName === 'close'
+      ? t('Close', 'Cerrar')
+      : iconName[0].toUpperCase() + iconName.slice(1));
+    parentButton.dataset.dreamyAddedLabel = 'true';
+  }
+}
+
+function restoreDreamyEmojiNodes(root) {
+  const icons = [];
+  if (root instanceof Element && root.matches('.dreamy-svg-emoji')) icons.push(root);
+  if (root.querySelectorAll) icons.push(...root.querySelectorAll('.dreamy-svg-emoji'));
+
+  icons.forEach(icon => {
+    const sourceEmoji = icon.dataset.sourceEmoji;
+    if (sourceEmoji !== undefined) icon.replaceWith(document.createTextNode(sourceEmoji));
+  });
+
+  const labelledButtons = [];
+  if (root instanceof Element && root.matches('button[data-dreamy-added-label]')) labelledButtons.push(root);
+  if (root.querySelectorAll) labelledButtons.push(...root.querySelectorAll('button[data-dreamy-added-label]'));
+  labelledButtons.forEach(button => {
+    button.removeAttribute('aria-label');
+    delete button.dataset.dreamyAddedLabel;
+  });
+}
+
+function updateDreamyEmojiNodes(root) {
+  if (document.body.dataset.palette !== 'dreamy-lilac') {
+    restoreDreamyEmojiNodes(root);
+    return;
+  }
+
+  const ignoredContent = 'script, style, input, textarea, select, option, svg, .dreamy-svg-emoji, .chat-user-content, [data-dreamy-no-emoji], [contenteditable="true"]';
+  if (root instanceof Element && root.matches(ignoredContent)) return;
+  if (root.nodeType === Node.TEXT_NODE) {
+    if (!root.parentElement?.closest(ignoredContent)) replaceDreamyEmojiTextNode(root);
+    return;
+  }
+  if (!root.querySelectorAll) return;
+
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+    acceptNode(node) {
+      return node.parentElement?.closest(ignoredContent)
+        ? NodeFilter.FILTER_REJECT
+        : NodeFilter.FILTER_ACCEPT;
+    }
+  });
+  const textNodes = [];
+  while (walker.nextNode()) textNodes.push(walker.currentNode);
+  textNodes.forEach(replaceDreamyEmojiTextNode);
+}
+
+function observeDreamyEmojiNodes() {
+  updateDreamyEmojiNodes(document.body);
+  const observer = new MutationObserver(records => {
+    if (records.some(record => record.type === 'attributes' && record.target === document.body)) {
+      updateDreamyEmojiNodes(document.body);
+      return;
+    }
+    if (document.body.dataset.palette !== 'dreamy-lilac') return;
+
+    records.forEach(record => {
+      if (record.type === 'characterData') {
+        updateDreamyEmojiNodes(record.target);
+      } else {
+        record.addedNodes.forEach(updateDreamyEmojiNodes);
+      }
+    });
+  });
+  observer.observe(document.body, {
+    attributes: true,
+    attributeFilter: ['data-palette'],
+    characterData: true,
+    childList: true,
+    subtree: true
+  });
 }
 
 document.addEventListener('pointerdown', (e) => {
@@ -3782,6 +4044,53 @@ Object.assign(window, {
   deletePunishment,
   sendPunishmentToChat,
   choosePunishmentOption,
+  setRoleCosmetic,
 });
 
+const ENTER_ACTIONS = new Map([
+  ['welcomeJoinCodeInput', handleWelcomeJoin],
+  ['welcomeBunnyNameInput', handleWelcomeCreate],
+  ['welcomeOwnerTitleInput', handleWelcomeCreate],
+  ['welcomeOwnerPinInput', handleWelcomeCreate],
+  ['pointsAmountInput', submitPointsModal],
+  ['pointsReasonInput', submitPointsModal],
+  ['rewardEmojiInput', submitNewReward],
+  ['rewardTitleInput', submitNewReward],
+  ['rewardCostInput', submitNewReward],
+  ['taskEmojiInput', submitNewTask],
+  ['taskTitleInput', submitNewTask],
+  ['taskPointsInput', submitNewTask],
+  ['taskPenaltyInput', submitNewTask],
+  ['taskScheduledTimeInput', submitNewTask],
+  ['taskProofHintInput', submitNewTask],
+  ['proofBunnyNoteInput', confirmSubmitProof],
+  ['reviewAcceptPointsInput', handleOwnerAcceptTask],
+  ['reviewRejectPenaltyInput', handleOwnerRejectTask],
+  ['pinUnlockInput', submitOwnerPin],
+  ['profileCountryInput', saveLocalTimeProfile],
+  ['profileCityInput', saveLocalTimeProfile],
+  ['settingsUserNameInput', saveSettingsFromTab],
+  ['settingsPartnerNameInput', saveSettingsFromTab],
+  ['settingsPartnerRoleInput', saveSettingsFromTab],
+  ['settingsOwnerPinInput', saveSettingsFromTab],
+  ['punishmentEmojiInput', submitNewPunishment],
+  ['punishmentTitleInput', submitNewPunishment],
+]);
+
+document.addEventListener('keydown', (event) => {
+  if (event.key !== 'Enter' || event.repeat || event.isComposing || event.shiftKey) return;
+  const input = event.target;
+  if (!(input instanceof HTMLInputElement) || input.type === 'file' || input.type === 'checkbox') return;
+
+  const action = ENTER_ACTIONS.get(input.id);
+  if (!action) return;
+  event.preventDefault();
+  action();
+});
+
+if ((navigator.deviceMemory || 8) <= 4 || (navigator.hardwareConcurrency || 8) <= 2) {
+  document.documentElement.classList.add('perf-lite');
+}
+
+observeDreamyEmojiNodes();
 initApp();

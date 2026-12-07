@@ -6,6 +6,7 @@
   <title>BunnyPoints Ი⑅𐑼 Cute Rewards Tracker</title>
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/png" href="./icon-192.png" />
+  <link rel="stylesheet" href="./theme-dreamy-lilac.css" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
@@ -601,17 +602,160 @@
       line-height: 1.35em;
     }
 
-    ::-webkit-scrollbar {
-      width: 6px;
-      height: 6px;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: var(--border-soft);
-      border-radius: 9999px;
-    }
+/* ============================================================
+   BunnyPoints · Tema "Dreamy Lilac" (cristal lavanda + rosa)
+   Pegar dentro del <style> de index.html (después de las otras
+   paletas) o cargar como <link rel="stylesheet">.
+   Se activa con body[data-palette="dreamy-lilac"].
+   ============================================================ */
+
+/* ---------- Variables (DÍA) ---------- */
+body[data-palette="dreamy-lilac"][data-mode="light"] {
+  --bg-main: #EDE4FF;
+  --bg-surface: rgba(255, 255, 255, 0.52);
+  --bg-surface-soft: rgba(255, 255, 255, 0.40);
+  --bg-nav: rgba(255, 255, 255, 0.55);
+  --border-soft: rgba(255, 255, 255, 0.75);
+  --text-main: #4B3A6B;
+  --text-sub: #7F6D9E;
+  --accent-primary: #D9C6FF;
+  --accent-primary-hover: #CBB2FF;
+  --accent-primary-text: #3F2F5E;
+  --accent-secondary: #F8D9EC;
+  --accent-secondary-text: #7A3B66;
+  --accent-highlight: #8348BF;
+  --hero-grad-start: #E3D2FF;
+  --hero-grad-end: #F7C9E6;
+  --hero-text: #46345F;
+  --ear-outer: #E3D2FF;
+  --ear-inner: #F7B6DA;
+  --circle-1: rgba(214, 190, 255, 0.50);
+  --circle-2: rgba(255, 190, 226, 0.40);
+  --circle-3: rgba(190, 215, 255, 0.40);
+  --shadow-soft: 0 12px 32px -8px rgba(150, 110, 220, 0.30);
+}
+
+/* ---------- Variables (NOCHE) ---------- */
+body[data-palette="dreamy-lilac"][data-mode="dark"] {
+  --bg-main: #17132B;
+  --bg-surface: rgba(60, 50, 100, 0.45);
+  --bg-surface-soft: rgba(80, 66, 130, 0.35);
+  --bg-nav: rgba(30, 24, 60, 0.60);
+  --border-soft: rgba(190, 170, 255, 0.22);
+  --text-main: #F1EAFF;
+  --text-sub: #B9A9DC;
+  --accent-primary: #8E6BE0;
+  --accent-primary-hover: #9F80EA;
+  --accent-primary-text: #FFFFFF;
+  --accent-secondary: rgba(180, 120, 220, 0.30);
+  --accent-secondary-text: #F6D8F2;
+  --accent-highlight: #D2A8FF;
+  --hero-grad-start: #5B3FA8;
+  --hero-grad-end: #A0529E;
+  --hero-text: #FFFFFF;
+  --ear-outer: #6C4FB8;
+  --ear-inner: #D07FC0;
+  --circle-1: rgba(120, 90, 220, 0.30);
+  --circle-2: rgba(210, 110, 190, 0.20);
+  --circle-3: rgba(90, 130, 230, 0.20);
+  --shadow-soft: 0 8px 20px -8px rgba(5, 0, 25, 0.6);
+}
+
+/* ---------- Fondo: nube con perlas y destellos ---------- */
+body[data-palette="dreamy-lilac"] {
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+}
+body[data-palette="dreamy-lilac"][data-mode="light"] {
+  background-image:
+    radial-gradient(circle at 12% 18%, rgba(255, 255, 255, 0.85) 0 5px, transparent 6px),
+    radial-gradient(circle at 86% 12%, rgba(255, 255, 255, 0.75) 0 7px, transparent 8px),
+    radial-gradient(circle at 70% 82%, rgba(255, 255, 255, 0.70) 0 6px, transparent 7px),
+    radial-gradient(60% 50% at 15% 10%, #F7D6F0 0%, transparent 70%),
+    radial-gradient(55% 55% at 90% 25%, #D5C8FF 0%, transparent 70%),
+    radial-gradient(70% 60% at 50% 100%, #C9D9FF 0%, transparent 70%);
+}
+body[data-palette="dreamy-lilac"][data-mode="dark"] {
+  background-image:
+    radial-gradient(circle at 14% 22%, rgba(255, 255, 255, 0.55) 0 2px, transparent 3px),
+    radial-gradient(circle at 82% 16%, rgba(255, 255, 255, 0.45) 0 2px, transparent 3px),
+    radial-gradient(circle at 60% 78%, rgba(255, 255, 255, 0.40) 0 2px, transparent 3px),
+    radial-gradient(60% 50% at 15% 10%, #3B2A78 0%, transparent 70%),
+    radial-gradient(55% 55% at 90% 25%, #5A2D6E 0%, transparent 70%),
+    radial-gradient(70% 60% at 50% 100%, #1F2F6B 0%, transparent 70%);
+}
+
+/* ---------- Cristal ---------- */
+/* Solo en superficies grandes; .surface-soft va dentro de otras tarjetas y no lleva blur */
+body[data-palette="dreamy-lilac"] .surface-card,
+body[data-palette="dreamy-lilac"] .side-rail,
+body[data-palette="dreamy-lilac"] .nav-bar {
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+body[data-palette="dreamy-lilac"] .surface-card {
+  border-width: 1px;
+  border-radius: 26px;
+  box-shadow: var(--shadow-soft), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+}
+body[data-palette="dreamy-lilac"] .surface-soft,
+body[data-palette="dreamy-lilac"] .themed-input {
+  border-width: 1px;
+  border-radius: 18px;
+}
+body[data-palette="dreamy-lilac"] .side-rail {
+  border-width: 1px;
+  border-radius: 28px;
+}
+
+/* ---------- Botones: píldora con brillo ---------- */
+body[data-palette="dreamy-lilac"] .themed-accent-btn {
+  background-image: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), 0 6px 16px -6px rgba(150, 100, 230, 0.45);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+body[data-palette="dreamy-lilac"] .themed-accent-btn:hover {
+  transform: translateY(-1px);
+}
+body[data-palette="dreamy-lilac"] .themed-accent-btn:active {
+  transform: translateY(0) scale(0.98);
+}
+
+/* ---------- Tarjeta principal (puntos) ---------- */
+body[data-palette="dreamy-lilac"] .hero-card {
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  box-shadow: var(--shadow-soft), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+
+/* ---------- Rendimiento ---------- */
+/* Modo liviano: sin desenfoque y con superficies casi opacas.
+   Se activa solo en equipos modestos (ver snippet JS) */
+html.perf-lite body[data-palette="dreamy-lilac"] .surface-card,
+html.perf-lite body[data-palette="dreamy-lilac"] .side-rail,
+html.perf-lite body[data-palette="dreamy-lilac"] .nav-bar {
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+html.perf-lite body[data-palette="dreamy-lilac"][data-mode="light"] { --bg-surface: rgba(255, 255, 255, 0.90); --bg-surface-soft: rgba(255, 255, 255, 0.70); --bg-nav: rgba(255, 255, 255, 0.94); }
+html.perf-lite body[data-palette="dreamy-lilac"][data-mode="dark"]  { --bg-surface: rgba(52, 44, 90, 0.94);  --bg-surface-soft: rgba(70, 58, 115, 0.80); --bg-nav: rgba(30, 24, 60, 0.96); }
+
+/* Al cambiar día/noche se apagan las transiciones un instante */
+body.theme-switching,
+body.theme-switching * {
+  transition: none !important;
+}
+
+/* ---------- Accesibilidad ---------- */
+@media (prefers-reduced-motion: reduce) {
+  body[data-palette="dreamy-lilac"] .themed-accent-btn { transition: none; }
+}
+@supports not (backdrop-filter: blur(1px)) {
+  body[data-palette="dreamy-lilac"][data-mode="light"] { --bg-surface: rgba(255, 255, 255, 0.88); --bg-nav: rgba(255, 255, 255, 0.92); }
+  body[data-palette="dreamy-lilac"][data-mode="dark"]  { --bg-surface: rgba(52, 44, 90, 0.92);  --bg-nav: rgba(30, 24, 60, 0.94); }
+}
   </style>
 </head>
-<body data-palette="bunny-cotton" data-mode="light" class="min-h-screen pb-28 md:pb-12 relative">
+<body class="min-h-screen pb-24 md:pb-12">
 
   <!-- Capa global de círculos asimétricos y adornos flotantes dentro de la habitación -->
   <div id="roomAsymmetricCircles" class="fixed inset-0 pointer-events-none overflow-hidden z-0">
@@ -623,7 +767,7 @@
       <path d="M12 2L14.8 8.8L22 9.5L16.5 14.2L18.2 21.3L12 17.5L5.8 21.3L7.5 14.2L2 9.5L9.2 8.8L12 2Z"/>
     </svg>
     <div id="bgFloatingTreatIcon" class="absolute top-1/3 left-3 md:left-10 w-8 h-8 md:w-10 md:h-10 flex items-center justify-center text-2xl md:text-3xl animate-float-delayed opacity-75 select-none">
-      🥕
+      (╹ڡ╹ )
     </div>
     <svg class="absolute bottom-28 right-5 md:right-14 w-10 h-10 md:w-14 md:h-14 themed-highlight-text opacity-25 rotate-12" viewBox="0 0 24 24" fill="currentColor">
       <ellipse cx="12" cy="15.5" rx="4.5" ry="3.5"/>
@@ -717,7 +861,7 @@
 
         <div class="surface-card rounded-[28px] p-5 md:p-6 space-y-3.5">
           <div class="flex items-center justify-between">
-            <h2 id="welcomeCreateTitle" class="font-bold text-base md:text-lg">Create a New Space 🥕</h2>
+            <h2 id="welcomeCreateTitle" class="font-bold text-base md:text-lg">Create a New Space</h2>
             <span data-i18n="newBadge" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full themed-accent-btn">New</span>
           </div>
 
@@ -756,7 +900,7 @@
       <!-- Barra lateral escritorio -->
       <aside class="hidden md:flex md:flex-col md:w-56 lg:w-64 shrink-0 sticky top-8 side-rail rounded-[28px] p-4 space-y-5">
         <div class="flex items-center gap-3 px-2 pt-1">
-          <div id="sideBrandEmoji" class="w-10 h-10 rounded-2xl themed-accent-btn flex items-center justify-center text-xl shadow-xs shrink-0">🐰</div>
+          <div id="sideBrandEmoji" data-dreamy-no-emoji class="w-10 h-10 rounded-2xl themed-accent-btn flex items-center justify-center text-xl shadow-xs shrink-0">🐰</div>
           <div class="min-w-0">
             <div id="sideBrandTitle" class="font-bold text-base leading-tight truncate">BunnyPoints Ი⑅𐑼</div>
             <div data-i18n="rewardsAndTasks" class="text-[11px] opacity-70 truncate">Rewards & Tasks</div>
@@ -791,7 +935,7 @@
           <button type="button" onclick="switchTab('ledger')" id="side-nav-ledger"
             class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-2xl opacity-75 font-semibold text-sm transition cursor-pointer">
             <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>
-            <span id="sideNavLedgerLabel">🥕 Ledger</span>
+            <span id="sideNavLedgerLabel">Ledger</span>
           </button>
 
           <button type="button" onclick="switchTab('shop')" id="side-nav-shop"
@@ -851,14 +995,17 @@
               <span id="headerAlertDot" class="hidden absolute top-2 right-2.5 w-2.5 h-2.5 rounded-full bg-[#FF6B9D] border-2 border-white"></span>
             </button>
 
-            <button type="button" onclick="handleProfileBadgeClick()" aria-label="Profile & Space"
-              class="w-11 h-11 rounded-full themed-accent-btn border-2 border-white shadow-sm flex items-center justify-center active:scale-90 transition-transform relative shrink-0 overflow-hidden cursor-pointer">
-              <img id="headerProfileImg" src="" alt="Profile" class="hidden w-full h-full object-cover" />
-              <svg id="headerDefaultPawIcon" class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor">
-                <ellipse cx="12" cy="15.5" rx="4.3" ry="3.3"/><circle cx="6.8" cy="10.8" r="1.7"/><circle cx="10.1" cy="8.4" r="1.8"/><circle cx="13.9" cy="8.4" r="1.8"/><circle cx="17.2" cy="10.8" r="1.7"/>
-              </svg>
-              <span id="syncIndicatorDot" class="absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 rounded-full bg-[#5EB589] border-2 border-white"></span>
-            </button>
+            <div id="headerAvatarCosmeticWrap" class="cosmetic-avatar-wrap shrink-0">
+              <div id="headerAvatarCosmeticLayer" class="pointer-events-none"></div>
+              <button type="button" onclick="handleProfileBadgeClick()" aria-label="Profile & Space"
+                class="w-11 h-11 rounded-full themed-accent-btn border-2 border-white shadow-sm flex items-center justify-center active:scale-90 transition-transform relative shrink-0 overflow-visible cursor-pointer z-10">
+                <img id="headerProfileImg" src="" alt="Profile" class="hidden w-full h-full rounded-full object-cover" />
+                <svg id="headerDefaultPawIcon" class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor">
+                  <ellipse cx="12" cy="15.5" rx="4.3" ry="3.3"/><circle cx="6.8" cy="10.8" r="1.7"/><circle cx="10.1" cy="8.4" r="1.8"/><circle cx="13.9" cy="8.4" r="1.8"/><circle cx="17.2" cy="10.8" r="1.7"/>
+                </svg>
+                <span id="syncIndicatorDot" class="absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 rounded-full bg-[#5EB589] border-2 border-white"></span>
+              </button>
+            </div>
           </div>
         </header>
 
@@ -895,15 +1042,11 @@
                 <div id="heroEarsRow" class="absolute top-0 left-7 right-7 flex justify-between pointer-events-none z-0 px-4"></div>
 
                 <div class="hero-card rounded-[28px] p-6 md:p-7 relative z-10 overflow-hidden">
-                  <svg class="absolute -right-4 -bottom-4 w-28 h-28 text-white/25 rotate-[-15deg] pointer-events-none" viewBox="0 0 24 24" fill="currentColor">
-                    <ellipse cx="12" cy="15.5" rx="4.5" ry="3.5"/><circle cx="6.8" cy="10.5" r="1.8"/><circle cx="10.2" cy="8.2" r="1.9"/><circle cx="13.8" cy="8.2" r="1.9"/><circle cx="17.2" cy="10.5" r="1.8"/>
-                  </svg>
-
                   <div class="flex items-center justify-between gap-2">
-                    <span id="heroBalanceLabel" class="text-sm md:text-base font-bold tracking-wide opacity-95 flex items-center gap-1.5">Your BunnyPoints 🥕</span>
+                    <span id="heroBalanceLabel" class="text-sm md:text-base font-bold tracking-wide opacity-95 flex items-center gap-1.5">Your BunnyPoints</span>
                     <button type="button" id="homeLogCarrotsBtn" onclick="openPointsModal()"
                       class="hidden bg-white/85 hover:bg-white text-[#394A44] text-xs font-bold px-3.5 py-1.5 rounded-full shadow-sm flex items-center gap-1 active:scale-95 transition-transform cursor-pointer">
-                      <span>+ Log Points 🥕</span>
+                      <span>+ Log Points</span>
                     </button>
                   </div>
 
@@ -967,15 +1110,21 @@
                 <h2 data-i18n="yourPartner" class="text-lg font-bold mb-3">Your partner</h2>
                 <div class="surface-card rounded-[24px] p-4 flex items-center justify-between gap-2">
                   <div class="flex items-center gap-3.5 min-w-0">
-                    <div class="relative w-12 h-12 rounded-full themed-secondary-btn flex items-center justify-center shrink-0">
-                      <img id="partnerCardAvatarImg" src="" alt="Partner" class="hidden w-full h-full object-cover rounded-full" />
-                      <svg id="partnerCardDefaultPaw" class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor">
-                        <ellipse cx="12" cy="15.5" rx="4.3" ry="3.3"/><circle cx="6.8" cy="10.8" r="1.7"/><circle cx="10.1" cy="8.4" r="1.8"/><circle cx="13.9" cy="8.4" r="1.8"/><circle cx="17.2" cy="10.8" r="1.7"/>
-                      </svg>
-                      <span id="partnerOnlineDot" class="absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 rounded-full bg-[#B59CA5] border-2 border-white"></span>
+                    <div id="partnerAvatarCosmeticWrap" class="cosmetic-avatar-wrap shrink-0">
+                      <div id="partnerAvatarCosmeticLayer" class="pointer-events-none"></div>
+                      <div class="relative w-12 h-12 rounded-full themed-secondary-btn flex items-center justify-center shrink-0 z-10">
+                        <img id="partnerCardAvatarImg" src="" alt="Partner" class="hidden w-full h-full object-cover rounded-full" />
+                        <svg id="partnerCardDefaultPaw" class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor">
+                          <ellipse cx="12" cy="15.5" rx="4.3" ry="3.3"/><circle cx="6.8" cy="10.8" r="1.7"/><circle cx="10.1" cy="8.4" r="1.8"/><circle cx="13.9" cy="8.4" r="1.8"/><circle cx="17.2" cy="10.8" r="1.7"/>
+                        </svg>
+                        <span id="partnerOnlineDot" class="absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 rounded-full bg-[#B59CA5] border-2 border-white"></span>
+                      </div>
                     </div>
                     <div class="truncate">
-                      <div id="partnerNameDisplay" class="font-bold text-base leading-tight truncate">Owner</div>
+                      <div class="flex items-center gap-1.5 min-w-0">
+                        <span id="partnerNameDisplay" class="font-bold text-base leading-tight truncate">Owner</span>
+                        <span id="partnerCosmeticBadge" class="shrink-0"></span>
+                      </div>
                       <div id="partnerPresenceText" class="text-xs font-semibold opacity-75 mt-0.5 truncate">Offline</div>
                       <div id="partnerLocalTimeText" class="text-[11px] font-semibold opacity-75 mt-0.5 truncate">Your partner has not shared a time zone.</div>
                     </div>
@@ -1016,13 +1165,19 @@
           <div class="surface-card rounded-[28px] overflow-hidden flex flex-col" style="height: calc(100vh - 180px); min-height: 430px; max-height: 690px;">
             <div class="px-4 py-3.5 border-b flex items-center justify-between gap-2" style="border-color: var(--border-soft);">
               <div class="flex items-center gap-3 min-w-0">
-                <div class="relative w-10 h-10 rounded-full themed-secondary-btn flex items-center justify-center shrink-0">
-                  <img id="chatHeaderAvatarImg" src="" alt="Partner" class="hidden w-full h-full object-cover rounded-full" />
-                  <span id="chatHeaderAvatarEmoji" class="text-base">♕</span>
-                  <span id="chatHeaderOnlineDot" class="absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full bg-[#B59CA5] border-2 border-white"></span>
+                <div id="chatAvatarCosmeticWrap" class="cosmetic-avatar-wrap shrink-0">
+                  <div id="chatAvatarCosmeticLayer" class="pointer-events-none"></div>
+                  <div class="relative w-10 h-10 rounded-full themed-secondary-btn flex items-center justify-center shrink-0 z-10">
+                    <img id="chatHeaderAvatarImg" src="" alt="Partner" class="hidden w-full h-full object-cover rounded-full" />
+                    <span id="chatHeaderAvatarEmoji" class="text-base">♕</span>
+                    <span id="chatHeaderOnlineDot" class="absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full bg-[#B59CA5] border-2 border-white"></span>
+                  </div>
                 </div>
                 <div class="truncate">
-                  <div id="chatHeaderPartnerName" class="font-bold text-sm leading-tight truncate">Owner</div>
+                  <div class="flex items-center gap-1.5 min-w-0">
+                    <span id="chatHeaderPartnerName" class="font-bold text-sm leading-tight truncate">Owner</span>
+                    <span id="chatHeaderCosmeticBadge" class="shrink-0"></span>
+                  </div>
                   <div id="chatHeaderPresenceText" class="text-[11px] font-semibold opacity-75 truncate">Checking status...</div>
                 </div>
               </div>
@@ -1045,7 +1200,7 @@
         <main id="view-ledger" class="hidden space-y-4 animate-pop">
           <div class="flex items-center justify-between">
             <div>
-              <h2 id="ledgerTabTitle" class="text-xl md:text-2xl font-bold">Points Ledger 🥕</h2>
+              <h2 id="ledgerTabTitle" class="text-xl md:text-2xl font-bold">Points Ledger</h2>
               <p data-i18n="ledgerSubtitle" class="text-xs opacity-75">Every step, treat &amp; reward logged</p>
             </div>
             <button type="button" id="ledgerLogEntryBtn" onclick="openPointsModal()" data-i18n="logEntryBtn"
@@ -1174,7 +1329,7 @@
 
           <div class="surface-soft rounded-2xl px-4 py-3 flex items-center justify-between">
             <span data-i18n="availableBalance" class="text-xs font-bold opacity-80">Available Balance</span>
-            <span class="font-bold text-base themed-highlight-text"><span id="shopBalanceDisplay">0</span> <span id="shopBalanceUnit">pts 🥕</span></span>
+            <span class="font-bold text-base themed-highlight-text"><span id="shopBalanceDisplay">0</span> <span id="shopBalanceUnit">pts</span></span>
           </div>
 
           <div id="fullShopList" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
@@ -1239,24 +1394,44 @@
                 </p>
               </div>
 
-              <div class="surface-card rounded-[24px] p-5 flex items-center justify-between gap-3">
-                <div class="flex items-center gap-3.5 min-w-0">
-                  <div class="w-14 h-14 rounded-full themed-accent-btn flex items-center justify-center overflow-hidden shrink-0 border-2 border-white shadow-xs">
-                    <img id="settingsAvatarPreviewImg" src="" alt="Avatar" class="hidden w-full h-full object-cover" />
-                    <span id="settingsAvatarFallbackEmoji" class="text-xl">🐰</span>
+              <div class="surface-card rounded-[24px] p-5 space-y-4">
+                <div class="flex items-center justify-between gap-3">
+                  <div class="flex items-center gap-3.5 min-w-0">
+                    <div id="settingsAvatarCosmeticWrap" class="cosmetic-avatar-wrap shrink-0">
+                      <div id="settingsAvatarCosmeticLayer" class="pointer-events-none"></div>
+                      <div class="w-14 h-14 rounded-full themed-accent-btn flex items-center justify-center overflow-hidden shrink-0 border-2 border-white shadow-xs relative z-10">
+                        <img id="settingsAvatarPreviewImg" src="" alt="Avatar" class="hidden w-full h-full object-cover" />
+                        <span id="settingsAvatarFallbackEmoji" class="text-xl">🐰</span>
+                      </div>
+                    </div>
+                    <div class="truncate">
+                      <div class="flex items-center gap-1.5">
+                        <span id="settingsAvatarTitle" class="font-bold text-sm truncate">Profile Photo</span>
+                        <span id="settingsCosmeticBadge" class="shrink-0"></span>
+                      </div>
+                      <div data-i18n="autoCompressed" class="text-xs opacity-70">Auto-compressed for fast cloud sync</div>
+                    </div>
                   </div>
-                  <div class="truncate">
-                    <div id="settingsAvatarTitle" class="font-bold text-sm truncate">Profile Photo</div>
-                    <div data-i18n="autoCompressed" class="text-xs opacity-70">Auto-compressed for fast cloud sync</div>
+                  <div class="flex items-center gap-1.5 shrink-0">
+                    <label data-i18n="uploadBtn" class="px-3.5 py-2 rounded-full themed-secondary-btn font-bold text-xs cursor-pointer active:scale-95 transition">
+                      📷 Upload
+                      <input type="file" accept="image/*" class="hidden" onchange="handleProfileAvatarUpload(event)" />
+                    </label>
+                    <button type="button" id="removeAvatarBtn" onclick="removeCurrentProfileAvatar()"
+                      class="hidden w-8 h-8 rounded-full surface-soft font-bold text-xs flex items-center justify-center cursor-pointer">✕</button>
                   </div>
                 </div>
-                <div class="flex items-center gap-1.5 shrink-0">
-                  <label data-i18n="uploadBtn" class="px-3.5 py-2 rounded-full themed-secondary-btn font-bold text-xs cursor-pointer active:scale-95 transition">
-                    📷 Upload
-                    <input type="file" accept="image/*" class="hidden" onchange="handleProfileAvatarUpload(event)" />
-                  </label>
-                  <button type="button" id="removeAvatarBtn" onclick="removeCurrentProfileAvatar()"
-                    class="hidden w-8 h-8 rounded-full surface-soft font-bold text-xs flex items-center justify-center cursor-pointer">✕</button>
+
+                <!-- Selector de Colección Cosmética (sincronizado en Firestore para que ambos lo vean) -->
+                <div class="pt-3 border-t flex items-center justify-between gap-2" style="border-color: var(--border-soft);">
+                  <div>
+                    <div id="cosmeticCollectionLabel" class="text-xs font-bold">Profile Decoration ✨</div>
+                    <div id="cosmeticCollectionSub" class="text-[11px] opacity-70">Visible to both you &amp; your partner</div>
+                  </div>
+                  <select id="settingsCosmeticSelect" onchange="setRoleCosmetic(this.value)" class="px-3 py-1.5 rounded-xl themed-input font-bold text-xs focus:outline-none cursor-pointer">
+                    <option value="none">Default (None)</option>
+                    <option value="angelic-pearl">Angelic Pearl</option>
+                  </select>
                 </div>
               </div>
 
@@ -1414,7 +1589,7 @@
   <div id="pointsModal" class="fixed inset-0 bg-black/35 backdrop-blur-xs z-50 hidden flex items-end sm:items-center justify-center p-4">
     <div class="surface-card w-full max-w-sm rounded-[28px] p-6 space-y-4 animate-pop">
       <div class="flex items-center justify-between">
-        <h3 id="pointsModalTitle" class="text-lg font-bold">Log BunnyPoints 🥕</h3>
+        <h3 id="pointsModalTitle" class="text-lg font-bold">Log BunnyPoints</h3>
         <button type="button" onclick="closeModal('pointsModal')" class="w-8 h-8 rounded-full surface-soft flex items-center justify-center font-bold text-sm cursor-pointer">✕</button>
       </div>
       <div class="grid grid-cols-2 gap-2 p-1 rounded-2xl surface-soft">
@@ -1656,6 +1831,7 @@
       </div>
     </div>
   </div>
+
 
   <!-- TOAST -->
   <div id="toast" class="fixed top-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 -translate-y-3">

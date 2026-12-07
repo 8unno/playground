@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 170" fill="none">
+  <defs>
+    <linearGradient id="fur" x1="85" y1="24" x2="144" y2="130" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFF"/>
+      <stop offset="1" stop-color="#DCCBFF"/>
+    </linearGradient>
+    <linearGradient id="cloud" x1="42" y1="108" x2="182" y2="160" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFF" stop-opacity=".98"/>
+      <stop offset=".56" stop-color="#F9DFF3" stop-opacity=".96"/>
+      <stop offset="1" stop-color="#CBB6F2" stop-opacity=".94"/>
+    </linearGradient>
+    <filter id="soft-shadow" x="30" y="12" width="170" height="160" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feGaussianBlur stdDeviation="5"/>
+    </filter>
+  </defs>
+  <ellipse cx="113" cy="145" rx="76" ry="12" fill="#8061B7" opacity=".16" filter="url(#soft-shadow)"/>
+  <path d="M79 91C62 61 67 22 82 18c16-4 25 36 27 68m20 5c1-39 14-74 29-68 16 6 6 45-12 75" fill="url(#fur)" stroke="#A88DDA" stroke-width="4"/>
+  <path d="M81 63c-5-21-5-34 1-35 7-1 14 19 17 36m33 9c5-22 13-38 19-36 7 3-1 21-8 39" fill="#F4B8DC"/>
+  <ellipse cx="111" cy="96" rx="49" ry="39" fill="url(#fur)" stroke="#A88DDA" stroke-width="4"/>
+  <ellipse cx="94" cy="94" rx="4" ry="5.5" fill="#594477"/>
+  <ellipse cx="128" cy="94" rx="4" ry="5.5" fill="#594477"/>
+  <path d="M106 104c3-4 7-4 10 0-1 6-8 6-10 0Z" fill="#E987B9"/>
+  <path d="M111 111c-4 6-9 6-12 2m12-2c4 6 9 6 12 2" stroke="#8865AD" stroke-linecap="round" stroke-width="2.4"/>
+  <ellipse cx="78" cy="104" rx="8" ry="4.5" fill="#F3A9D0" opacity=".75"/>
+  <ellipse cx="144" cy="104" rx="8" ry="4.5" fill="#F3A9D0" opacity=".75"/>
+  <path d="M27 145c2-17 16-28 33-27 4-24 26-35 47-22 18-21 49-18 60 6 20-9 41 4 41 25 0 8-3 15-8 20H34c-4 0-7-1-7-2Z" fill="url(#cloud)" stroke="#FFF" stroke-width="3"/>
+  <path d="M31 146c20-12 36-8 51-2 17 7 32 6 48-1 20-9 39-9 62 1 5 2 10 2 15 0v9H31Z" fill="#FFF" fill-opacity=".72"/>
+  <path d="M45 37c2-7 4-10 6-13 2 4 4 7 10 9-6 2-8 4-10 11-2-5-3-7-6-7Zm117 41c2-6 4-9 5-12 2 4 4 6 10 8-6 2-8 4-10 10-1-4-2-6-5-6Z" fill="#FFF"/>
+  <circle cx="65" cy="86" r="2.5" fill="#FFF"/>
+  <circle cx="158" cy="32" r="2" fill="#FFF"/>
+</svg>

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 280" fill="none">
+  <defs>
+    <linearGradient id="sky" x1="40" y1="12" x2="590" y2="266" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFF" stop-opacity=".18"/>
+      <stop offset=".5" stop-color="#F4E9FF" stop-opacity=".16"/>
+      <stop offset="1" stop-color="#F9DDF1" stop-opacity=".24"/>
+    </linearGradient>
+    <linearGradient id="mist" x1="140" y1="214" x2="500" y2="280" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFF" stop-opacity=".84"/>
+      <stop offset=".55" stop-color="#F8DFF3" stop-opacity=".76"/>
+      <stop offset="1" stop-color="#DCCBFF" stop-opacity=".72"/>
+    </linearGradient>
+  </defs>
+  <path d="M0 0h640v280H0z" fill="url(#sky)"/>
+  <path d="M0 249c44-27 87-31 125-14 40 18 67 17 104-3 42-23 81-24 120-3 41 22 75 20 116-1 53-27 109-24 175 8v44H0v-31Z" fill="url(#mist)"/>
+  <path d="M0 265c43-19 78-18 118-2 37 15 70 14 103-2 47-23 85-24 128-4 43 20 85 19 125-1 57-28 111-24 166 4v20H0v-15Z" fill="#FFF" fill-opacity=".58"/>
+  <path d="M93 70c2-8 5-12 7-16 3 6 6 9 14 11-8 3-11 6-14 14-2-7-4-10-7-9Zm402 34c2-6 4-9 6-13 2 5 5 7 11 9-7 2-9 5-11 11-2-5-3-8-6-7Z" fill="#FFF" fill-opacity=".8"/>
+  <path d="M271 43c2-5 3-8 5-11 2 4 4 6 9 8-5 2-7 4-9 9-1-5-2-6-5-6Z" fill="#C5A7F2" fill-opacity=".7"/>
+  <circle cx="185" cy="128" r="2.5" fill="#FFF" fill-opacity=".9"/>
+  <circle cx="540" cy="59" r="2" fill="#FFF" fill-opacity=".9"/>
+  <circle cx="386" cy="154" r="1.7" fill="#C1A5EB"/>
+</svg>

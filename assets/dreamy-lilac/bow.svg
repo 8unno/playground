@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 92" fill="none">
+  <defs>
+    <linearGradient id="ribbon" x1="60" y1="8" x2="60" y2="88" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFE7F5"/>
+      <stop offset=".52" stop-color="#F6BDE1"/>
+      <stop offset="1" stop-color="#C9B2FF"/>
+    </linearGradient>
+    <linearGradient id="knot" x1="53" y1="36" x2="68" y2="57" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFF"/>
+      <stop offset="1" stop-color="#E7D7FF"/>
+    </linearGradient>
+  </defs>
+  <path d="M58 43C43 15 11 5 7 27 3 49 28 59 57 50Z" fill="url(#ribbon)" stroke="#FFF" stroke-width="3"/>
+  <path d="M62 43C77 15 109 5 113 27c4 22-21 32-50 23Z" fill="url(#ribbon)" stroke="#FFF" stroke-width="3"/>
+  <path d="m52 51-16 35 23-16 1-19m8 0 16 35-23-16-1-19" fill="url(#ribbon)" stroke="#FFF" stroke-linejoin="round" stroke-width="2.5"/>
+  <circle cx="60" cy="46" r="11" fill="url(#knot)" stroke="#D9C4FF" stroke-width="2"/>
+  <path d="M17 25c7-8 20-5 29 5m57-5c-7-8-20-5-29 5" stroke="#FFF" stroke-linecap="round" stroke-width="3" opacity=".9"/>
+</svg>
